@@ -1,4 +1,4 @@
-export interface categoriaResponse{
+export interface CategoriaResponse{
     id: number;
     nome: string;
 }
@@ -9,6 +9,10 @@ Request (classe): é uma representação do que será enviado para o back-end
 response => é o retorno do back end (dados consultados de uma tabela)
 */
 
-export interface categoriaCadastroRequest {
+export interface CategoriaCadastroRequest {
+    nome: string;
+}
+
+export interface CategoriaEditarRequest {
     nome: string;
 }
