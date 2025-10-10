@@ -11,3 +11,9 @@ export interface AutorCadastroRequest {
     nacionalidade: string;
     datanascimento: string;
 }
+
+export interface AutorEditarRequest {
+     nome: string;
+    nacionalidade: string;
+    datanascimento: string;
+}

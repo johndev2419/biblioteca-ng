@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AutorCadastroRequest, AutorResponse } from '../models/autores.dto';
+import { AutorCadastroRequest, AutorEditarRequest, AutorResponse } from '../models/autores.dto';
 
 @Injectable({
   providedIn: 'root'
@@ -22,6 +22,17 @@ export class autorService {
   delete(id: number): Observable<void>{
     const urlApagar = `${this.url}/${id}`;
     return this.httpclient.delete<void>(urlApagar);
+  }
+
+  getById(id: number): Observable<AutorResponse> {
+    const urlConsultarPorId = `${this.url}/${id}`;
+    return this.httpclient.get<AutorResponse>(urlConsultarPorId);
+  }
+
+  update(id: number, form: AutorEditarRequest): Observable<void> {
+    const urlAtualizar = `${this.url}/${id}`;
+
+    return this.httpclient.put<void>(urlAtualizar,form);
   }
 
 
